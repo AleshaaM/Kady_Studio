@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستوديو | كادي KADI</title>
+    <meta name="description" content="استوديو التصميم: اختاري الرقبة والكم والتنورة والقماش واللون وأرسلي التصميم إلى الخياطة على واتساب.">
+    <meta name="theme-color" content="#FEFCFA">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Fonts: Cormorant, Montserrat and Pinyon Script for Latin; Amiri, Tajawal and Aref Ruqaa for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body data-page="studio">
+    <div id="kadiHeader"></div>
+
+    <main>
+        <section class="page-band">
+            <div class="hy hy-band-a" data-hy="lav" data-seed="41"></div>
+            <div class="hy hy-band-b" data-hy="pink" data-seed="43"></div>
+            <div class="container">
+                <span class="section-subtitle kw">Design Studio</span>
+                <h1 class="section-title" data-i18n="studio.title">استوديو التصميم</h1>
+                <p class="section-lead" data-i18n="studio.lead">اضغطي على أي خيار وشاهدي الفستان يتغيّر مباشرة.</p>
+            </div>
+        </section>
+
+        <section class="studio-section studio-page">
+            <div class="container">
+                <div class="studio-wrapper fade-in-section">
+                    <div class="studio-preview-col">
+                        <div class="studio-preview-box">
+                            <div id="studioStage" role="img" aria-label="رسم الفستان المختار"></div>
+                            <div class="studio-spec-badge" id="studioBadge"></div>
+                        </div>
+                    </div>
+
+                    <div class="studio-controls">
+                        <div id="studioGroups" class="studio-groups"></div>
+
+                        <div>
+                            <span class="control-group-title"><span data-i18n="studio.fabric">القماش</span> <span class="kw-inline">Fabric</span> <span class="cur" id="curFabric"></span></span>
+                            <div class="option-pills" id="studioFabrics"></div>
+                        </div>
+
+                        <div>
+                            <span class="control-group-title"><span data-i18n="studio.color">اللون</span> <span class="kw-inline">Colour</span> <span class="cur" id="curColor"></span></span>
+                            <div class="swatch-row" id="studioColors"></div>
+                        </div>
+
+                        <div>
+                            <span class="control-group-title"><span data-i18n="studio.extras">إضافات</span> <span class="kw-inline">Details</span></span>
+                            <div class="option-pills" id="studioExtras"></div>
+                        </div>
+
+                        <div class="send-box">
+                            <span class="control-group-title"><span data-i18n="send.title">أرسلي اختيارك</span> <span class="kw-inline">Send</span></span>
+                            <div class="real-box" id="realBox">
+                                <div class="real-head">
+                                    <strong data-i18n="real.title">شاهديه بشكل واقعي</strong>
+                                    <span class="kw-inline">Preview</span>
+                                </div>
+                                <p class="send-hint" data-i18n="real.hint">بعد أن تنتهي من اختيار القطع، اضغطي الزر ليرسم الذكاء الصناعي صورة تقريبية لفستانك. يمكنك المحاولة أكثر من مرة.</p>
+                                <div class="real-frame" id="realFrame" hidden>
+                                    <img id="realImg" alt="صورة تقريبية للفستان" width="512" height="768">
+                                    <span class="real-tag" id="realTag"></span>
+                                </div>
+                                <p class="real-status" id="realStatus" role="status" aria-live="polite"></p>
+                                <div class="send-actions">
+                                    <button class="btn btn-primary" id="realBtn" type="button" data-i18n="real.btn">ارسمي لي صورة واقعية</button>
+                                    <a class="btn btn-secondary" id="realSave" download="kadi-dress.png" href="#" hidden data-i18n="real.save">حفظ الصورة</a>
+                                </div>
+                            </div>
+                            <div class="send-fields">
+                                <label for="custName"><span data-i18n="send.name">اسمك (اختياري)</span>
+                                    <input id="custName" type="text" autocomplete="name">
+                                </label>
+                                <label for="custNotes"><span data-i18n="send.notes">ملاحظات (اختياري)</span>
+                                    <input id="custNotes" type="text" data-i18n-placeholder="send.notes.ph" placeholder="مثال: أريده لحفلة بعد أسبوعين">
+                                </label>
+                            </div>
+                            <label for="studioMsg"><span data-i18n="send.msg">الرسالة التي ستصل إلى الخياطة</span>
+                                <textarea id="studioMsg" readonly rows="8"></textarea>
+                            </label>
+                            <div class="send-actions">
+                                <a class="btn btn-primary" id="waSend" href="https://wa.me/" target="_blank" rel="noopener" data-i18n="send.wa">إرسال على واتساب</a>
+                                <button class="btn btn-secondary" id="copyMsg" type="button" data-i18n="send.copy">نسخ الرسالة</button>
+                            </div>
+                            <p class="send-hint" data-i18n="send.hint">سيفتح واتساب والرسالة جاهزة. اختاري محادثة الخياطة ثم اضغطي إرسال، وإن رسمتِ صورة واقعية فاحفظيها وأرفقيها بالرسالة قبل الإرسال.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="kadiFooter"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/flowers.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/dress.js"></script>
+    <script src="data/options.js"></script>
+    <script src="data/models.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/studio.js"></script>
+</body>
+</html>

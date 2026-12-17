@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كادي | KADI Designer Atelier</title>
+    <meta name="description" content="كادي: صمّمي فستانك قطعة قطعة على رسم تقني تفاعلي، ثم أرسلي اختيارك إلى الخياطة على واتساب. Design your dress step by step, then send the specs to your tailor.">
+    <meta name="theme-color" content="#FEFCFA">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Fonts: Cormorant, Montserrat and Pinyon Script for Latin; Amiri, Tajawal and Aref Ruqaa for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body data-page="home">
+    <div id="kadiHeader"></div>
+
+    <main>
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="watercolor-blob blob-pink"></div>
+            <div class="watercolor-blob blob-lavender"></div>
+            <div class="hy hy-hero" data-hy="mix" data-seed="3"></div>
+
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy fade-in-section">
+                        <div class="hero-badge">
+                            <span class="hero-badge-dot"></span>
+                            <span data-i18n="hero.badge">تفصيل حسب الطلب</span>
+                            <span class="kw">Made to measure</span>
+                        </div>
+                        <h1 class="hero-headline">
+                            <span data-i18n="hero.h1a">صمّمي فستانك</span>
+                            <span class="accent" data-i18n="hero.h1b">كما تحلمين به</span>
+                        </h1>
+                        <p class="hero-kw" lang="en" dir="ltr">Design your dream dress</p>
+                        <p class="hero-description" data-i18n="hero.desc">اختاري قصّة الرقبة والكم والتنورة واللون، وشاهدي فستانك يتركّب أمامك كرسم تقني، ثم أرسلي اختيارك إلى الخياطة على واتساب لتفهم ما تريدينه من أول مرة.</p>
+                        <div class="hero-buttons">
+                            <a href="studio.html" class="btn btn-primary" data-i18n="cta.start">ابدأ التصميم</a>
+                            <a href="gallery.html" class="btn btn-secondary" data-i18n="hero.explore">تصفّحي الأفكار</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-moodboard fade-in-section">
+                        <div class="moodboard-header">
+                            <span class="kw">Plate No. 018</span>
+                            <span data-i18n="hero.sketchbook">دفتر الرسم</span>
+                        </div>
+                        <div class="moodboard-canvas">
+                            <div class="designer-note-tag" id="heroNote"></div>
+                            <div class="hero-sketch" id="heroStage" role="img" aria-label="رسم فستان"></div>
+                            <div class="swatch-pins" id="heroSwatches" aria-label="الألوان"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="section">
+            <div class="container text-center">
+                <div class="section-header">
+                    <span class="section-subtitle kw">The Atelier Process</span>
+                    <h2 class="section-title" data-i18n="how.title">كيف نعمل</h2>
+                </div>
+
+                <div class="how-grid">
+                    <article class="how-card fade-in-section">
+                        <div class="how-number">01</div>
+                        <div class="how-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V7a2 2 0 1 0-2-2"/><path d="m12 8-9 7a1 1 0 0 0 .6 1.8h16.8A1 1 0 0 0 21 15l-9-7z"/></svg></div>
+                        <h3 class="how-title" data-i18n="how.1.title">اختاري القصّة</h3>
+                        <p class="how-desc" data-i18n="how.1.desc">ابدئي بقصّة الرقبة والكم وشكل التنورة، من قطع نتقن تنفيذها.</p>
+                    </article>
+                    <article class="how-card fade-in-section">
+                        <div class="how-number">02</div>
+                        <div class="how-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
+                        <h3 class="how-title" data-i18n="how.2.title">فصّلي التفاصيل</h3>
+                        <p class="how-desc" data-i18n="how.2.desc">حدّدي الطول والقماش واللون، وأضيفي حزامًا أو أزرارًا أمامية.</p>
+                    </article>
+                    <article class="how-card fade-in-section">
+                        <div class="how-number">03</div>
+                        <div class="how-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                        <h3 class="how-title" data-i18n="how.3.title">شاهدي تصميمك</h3>
+                        <p class="how-desc" data-i18n="how.3.desc">يتركّب الفستان أمامك كرسم تقني نظيف، ويتغيّر مع كل اختيار.</p>
+                    </article>
+                    <article class="how-card fade-in-section">
+                        <div class="how-number">04</div>
+                        <div class="how-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+                        <h3 class="how-title" data-i18n="how.4.title">أرسليه إلينا</h3>
+                        <p class="how-desc" data-i18n="how.4.desc">بضغطة واحدة تصلنا مواصفات فستانك مكتوبة على واتساب، فنتفق على القياسات والسعر.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED MODELS -->
+        <section id="featured" class="section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle kw">Inspiration</span>
+                    <h2 class="section-title" data-i18n="gallery.title">معرض الأفكار</h2>
+                    <p class="section-lead" data-i18n="home.featured.lead">بعض الموديلات الجاهزة. اختاري واحدًا وعدّلي عليه كما تشائين.</p>
+                </div>
+                <div class="gallery-grid" id="featuredGrid"></div>
+                <div class="text-center more-row"><a class="btn btn-secondary" href="gallery.html" data-i18n="home.all">كل الموديلات</a></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="final-cta-box fade-in-section">
+                    <div class="hy hy-cta-a" data-hy="lav" data-seed="21"></div><div class="hy hy-cta-b" data-hy="pink" data-seed="23"></div>
+                    <h2 class="final-cta-title" data-i18n="final.title">جاهزة لاختيار موديلك؟</h2>
+                    <p class="final-cta-sub" data-i18n="final.sub">ابدئي الآن، وخلال دقائق يصل اختيارك إلى الخياطة.</p>
+                    <a href="studio.html" class="btn btn-primary" data-i18n="cta.start">ابدأ التصميم</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="kadiFooter"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/flowers.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/dress.js"></script>
+    <script src="data/options.js"></script>
+    <script src="data/models.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
