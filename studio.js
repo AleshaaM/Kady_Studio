@@ -137,7 +137,15 @@
   var COLOR_EN = { babypink: "pale baby pink", rosegold: "dusty rose pink", terracotta: "terracotta orange-brown", mint: "soft mint green", lavender: "light lavender purple", beige: "cream beige", taupe: "taupe grey-brown", grey: "medium charcoal grey", wine: "deep burgundy wine red", red: "bright red", purple: "rich purple", navy: "dark navy blue", royal: "bright cobalt royal blue", teal: "dark teal green-blue", emerald: "deep emerald green", olive: "olive green", black: "black" };
   var FAB_LOOK = { satin: "shiny satin", cotton: "plain cotton", crepe: "matte crepe", chiffon: "light flowing chiffon", linen: "linen", velvet: "soft velvet", tulle: "tulle", jacquard: "jacquard with a small woven flower pattern" };
 
+  // Sketch mode: the picture itself carries the cut, so the text stays short (the model reads only the first ~77 words)
+  function aiPromptShort() {
+    var c = find(COLORS, S.color);
+    var col = c.hex ? COLOR_EN[c.id] : "cream";
+    return "full body fashion photo of a woman wearing a " + col + " " + FAB_LOOK[S.fabric] + " dress, " + EN.sleeve[S.sleeve] + ", " + EN.neck[S.neck] + ", " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + ", studio lighting, photorealistic, high quality";
+  }
+
   function aiPrompt() {
+    if (CFG.aiSketch !== false) return aiPromptShort();
     var c = find(COLORS, S.color), ex = [];
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
     var col = c.hex ? COLOR_EN[c.id] : "soft neutral cream";
@@ -164,13 +172,13 @@
         copy[i].setAttribute("style", st);
       });
       svg.insertAdjacentHTML("afterbegin", window.KadiDress.defs());
-      svg.setAttribute("width", 400); svg.setAttribute("height", 660);
+      svg.setAttribute("width", 384); svg.setAttribute("height", 640);
       var bg = '<rect x="0" y="30" width="400" height="660" fill="#fff"/>';
       svg.querySelector("defs").insertAdjacentHTML("afterend", bg);
       var img = new Image();
       img.onload = function () {
-        var cv = document.createElement("canvas"); cv.width = 400; cv.height = 660;
-        cv.getContext("2d").drawImage(img, 0, 0, 400, 660);
+        var cv = document.createElement("canvas"); cv.width = 384; cv.height = 640;
+        cv.getContext("2d").drawImage(img, 0, 0, 384, 640);
         resolve(cv.toDataURL("image/png"));
       };
       img.onerror = reject;
@@ -205,9 +213,15 @@
         return new Promise(function (r) { setTimeout(function () { r({ image: png, demo: true }); }, 900); });
       }
       var payload = { prompt: aiPrompt() };
-      if (cfg.aiSketch !== false) payload.sketch = png;   // the free Cloudflare model cannot use a reference picture
+      if (cfg.aiSketch !== false) { payload.sketch = png; payload.strength = cfg.aiStrength || 0.75; }   // the free Cloudflare model cannot use a reference picture
       return fetch(cfg.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          if ((r.headers.get("Content-Type") || "").indexOf("image/") === 0) {   // the service sent the picture itself
+            return r.blob().then(function (b) { return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res({ image: fr.result }); }; fr.readAsDataURL(b); }); });
+          }
+          return r.json();
+        });
     }).then(function (res) {
       if (!res || !res.image) throw new Error("no image");
       if (!res.demo) tr.use();
