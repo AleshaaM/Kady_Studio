@@ -1,7 +1,7 @@
 /* KADI design studio page */
 (function () {
   "use strict";
-  var K = window.Kadi, D = window.KADI_DATA, $ = K.$, t = K.t, find = K.find, label = K.label, draw = K.draw, FULL = K.FULL, waUrl = K.waUrl;
+  var CFG = window.KADI_CONFIG || {}, K = window.Kadi, D = window.KADI_DATA, $ = K.$, t = K.t, find = K.find, label = K.label, draw = K.draw, FULL = K.FULL, waUrl = K.waUrl;
   var NECK = D.NECK, SLEEVE = D.SLEEVE, SKIRT = D.SKIRT, LENGTHS = D.LENGTHS, WAIST = D.WAIST, FABRICS = D.FABRICS, COLORS = D.COLORS;
 
   var S = { neck: "round", sleeve: "balloon", skirt: "klosh", len: "ankle", color: "babypink", fabric: "satin", belt: "band", puff: false, sruffle: false, pleats: false, buttons: false, trim: false, coat: false };
@@ -138,7 +138,7 @@
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
     var colorName = c.hex ? (c.en || c.id) : "soft neutral";
     return "Professional fashion photo of a modest everyday women's dress on a standing model, full length, front view, plain light studio background, soft natural light. " +
-      "Follow the attached flat sketch exactly for the cut. Details: " +
+      (CFG.aiSketch === false ? "Details: " : "Follow the attached flat sketch exactly for the cut. Details: ") +
       EN.neck[S.neck] + "; " + EN.sleeve[S.sleeve] + "; " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + "; " + EN.belt[S.belt] + "; " +
       "fabric: " + EN.fabric[S.fabric] + "; colour: " + colorName + " (" + (c.hex || "") + ")" + (ex.length ? "; extras: " + ex.join(", ") : "") + ". " +
       "Do not add details that are not listed. Keep sleeves and neckline exactly as described. No text, no logo.";
@@ -196,7 +196,9 @@
         // demo mode: no AI service connected yet, show the sketch itself so the flow can be tried
         return new Promise(function (r) { setTimeout(function () { r({ image: png, demo: true }); }, 900); });
       }
-      return fetch(cfg.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: aiPrompt(), sketch: png }) })
+      var payload = { prompt: aiPrompt() };
+      if (cfg.aiSketch !== false) payload.sketch = png;   // the free Cloudflare model cannot use a reference picture
+      return fetch(cfg.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
     }).then(function (res) {
       if (!res || !res.image) throw new Error("no image");

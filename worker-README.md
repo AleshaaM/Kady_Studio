@@ -1,16 +1,16 @@
 # خدمة الصورة الواقعية (اختيارية)
 
-الموقع يعمل بدونها: يعرض زر "ارسمي لي صورة واقعية" بوضع تجريبي. لتشغيل الذكاء الصناعي فعليًا:
+الموقع يعمل بدونها (وضع تجريبي). وهذه الخطوات للنسخة **المجانية بالكامل** عبر Cloudflare، بلا مفتاح ولا بطاقة بنكية.
 
-1. أنشئ مفتاحًا من Google AI Studio (aistudio.google.com) وتحقق من حدود الطبقة المجانية الحالية، فهي تتغير.
-2. في Cloudflare: Workers & Pages ← Create Worker، والصق محتوى `worker.js`.
-3. من Settings ← Variables أضف:
-   - `GEMINI_API_KEY` (من نوع Secret)
-   - `ALLOWED_ORIGIN` عنوان موقعك، مثل `https://username.github.io`
-4. انسخ عنوان الـ Worker وضعه في `js/config.js` عند `aiEndpoint`.
-5. جرّب 20 تصميمًا مختلفًا وقارن الصورة بالرسم. إن كانت الصورة تغيّر الكم أو الطول كثيرًا، غيّر نص الطلب في `aiPrompt()` داخل `js/app.js`.
+1. أنشئ حسابًا مجانيًا في cloudflare.com.
+2. Workers & Pages ← Create ← Create Worker. سمّه `kadi-images` واضغط Deploy، ثم Edit code.
+3. احذف الكود والصق محتوى `worker-cloudflare.js`، ثم Deploy.
+4. من صفحة الـ Worker: Settings ← Bindings ← Add ← **Workers AI**، واكتب اسم المتغيّر `AI` ثم Save.
+5. Settings ← Variables and Secrets ← Add: الاسم `ALLOWED_ORIGIN` والقيمة عنوان موقعك مثل `https://username.github.io` (بدون اسم المستودع وبدون شرطة في آخره).
+6. انسخ عنوان الـ Worker (ينتهي بـ workers.dev) وضعه في `config.js` عند `aiEndpoint`، واترك `aiSketch: false`.
+7. ارفع `config.js` إلى GitHub وجرّب الزر في الاستوديو.
 
 ملاحظات:
-- المفتاح لا يوضع أبدًا في ملفات الموقع.
-- الحد اليومي لكل زبونة في `aiDailyLimit`، وهو حماية بسيطة فقط. للحماية الأقوى فعّل Rate limiting في Cloudflare.
-- اسم النموذج في `MODEL` قابل للتغيير إذا تغيّرت النماذج المتاحة.
+- الخطة المجانية تتوقف عند انتهاء الحصة اليومية ولا تخصم شيئًا.
+- هذا النموذج يرسم من الوصف فقط، فالصورة تقريبية. للنموذج الأقوى (Gemini) استخدم `worker.js` وضع `aiSketch: true`.
+- إن لم تعجبك النتيجة، اترك `aiEndpoint` فارغًا وسيعود الزر للوضع التجريبي.

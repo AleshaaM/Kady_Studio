@@ -8,6 +8,8 @@ window.KADI_CONFIG = {
 
   // Address of the AI image service (see worker/README.md). Leave empty to run the preview in demo mode.
   aiEndpoint: "",
+  // true: the service gets the sketch as a reference (Gemini). false: description only (free Cloudflare model).
+  aiSketch: false,
   // Tries each customer may use per day (protects the free quota)
   aiDailyLimit: 5
 };
