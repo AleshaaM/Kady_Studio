@@ -133,15 +133,23 @@
   };
   var EXTRA_EN = { puff: "puffed shoulders", sruffle: "ruffle at the shoulder", pleats: "pleats on the bodice", buttons: "front buttons", trim: "beaded trim details", coat: "open duster coat layer over the dress" };
 
+  // Colour words the image model understands (it does not understand hex codes or our internal ids)
+  var COLOR_EN = { babypink: "pale baby pink", rosegold: "dusty rose pink", terracotta: "terracotta orange-brown", mint: "soft mint green", lavender: "light lavender purple", beige: "cream beige", taupe: "taupe grey-brown", grey: "medium charcoal grey", wine: "deep burgundy wine red", red: "bright red", purple: "rich purple", navy: "dark navy blue", royal: "bright cobalt royal blue", teal: "dark teal green-blue", emerald: "deep emerald green", olive: "olive green", black: "black" };
+  var FAB_LOOK = { satin: "shiny satin", cotton: "plain cotton", crepe: "matte crepe", chiffon: "light flowing chiffon", linen: "linen", velvet: "soft velvet", tulle: "tulle", jacquard: "jacquard with a small woven flower pattern" };
+
   function aiPrompt() {
     var c = find(COLORS, S.color), ex = [];
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
-    var colorName = c.hex ? (c.en || c.id) : "soft neutral";
-    return "Professional fashion photo of a modest everyday women's dress on a standing model, full length, front view, plain light studio background, soft natural light. " +
-      (CFG.aiSketch === false ? "Details: " : "Follow the attached flat sketch exactly for the cut. Details: ") +
-      EN.neck[S.neck] + "; " + EN.sleeve[S.sleeve] + "; " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + "; " + EN.belt[S.belt] + "; " +
-      "fabric: " + EN.fabric[S.fabric] + "; colour: " + colorName + " (" + (c.hex || "") + ")" + (ex.length ? "; extras: " + ex.join(", ") : "") + ". " +
-      "Do not add details that are not listed. Keep sleeves and neckline exactly as described. No text, no logo.";
+    var col = c.hex ? COLOR_EN[c.id] : "soft neutral cream";
+    var parts = [
+      EN.neck[S.neck],
+      EN.sleeve[S.sleeve],
+      EN.skirt[S.skirt] + ", " + EN.len[S.len],
+      EN.belt[S.belt]
+    ].concat(ex);
+    return "Full-length fashion photograph of a woman standing, front view, wearing a modest " + col + " " + FAB_LOOK[S.fabric] + " dress. " +
+      "The whole dress is " + col + ". The dress has " + parts.join(", ") + ". " +
+      "Plain light studio background, soft light, sharp focus, clothing catalogue style.";
   }
 
   // Turns the on-screen sketch into a PNG (the AI uses it as a reference for the cut)
