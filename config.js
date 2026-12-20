@@ -10,6 +10,6 @@ window.KADI_CONFIG = {
   aiEndpoint: "https://orange-moon-783b.amall-sy015.workers.dev",
   
   // Tries each customer may use per day (protects the free quota)
-  aiDailyLimit: 5
+  aiDailyLimit: 5,
   aiDebug: true
 };
