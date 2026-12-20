@@ -13,4 +13,5 @@ window.KADI_CONFIG = {
   aiStrength: 0.75,
   // Tries each customer may use per day (protects the free quota)
   aiDailyLimit: 5
+  aiDebug: true,
 };
