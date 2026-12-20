@@ -123,9 +123,9 @@
 
   /* ---------- realistic preview (AI) ---------- */
   var EN = {
-    neck: { round: "round neckline", square: "square neckline", v: "V-neck", high: "high neckline", band: "mandarin band collar with front placket", wrap: "wrap-over neckline", lapel: "shawl collar" },
-    sleeve: { none: "sleeveless", short: "short sleeves", three: "three-quarter sleeves", long: "fitted long sleeves", balloon: "balloon sleeves gathered at the cuff", balloonruf: "balloon sleeves with ruffled cuffs", tier: "tiered ruffle sleeves", widecuff: "long sleeves with wide cuffs", bell: "bell sleeves", bellscallop: "bell sleeves with scalloped edge", angel: "wide angel sleeves" },
-    skirt: { straight: "straight pencil skirt", aline: "A-line skirt", klosh: "full flared circle skirt", gather: "gathered full skirt", tiered: "tiered skirt" },
+    neck: { round: "round neckline", square: "square neckline", v: "V-neck", high: "high neckline", band: "mandarin band collar with front placket", wrap: "wrap-over neckline crossing at the front", lapel: "shawl collar" },
+    sleeve: { none: "sleeveless", short: "short sleeves", three: "three-quarter sleeves", long: "fitted long sleeves", balloon: "long balloon sleeves, full at the upper arm and gathered into a fitted cuff", balloonruf: "long balloon sleeves ending in a wide ruffled cuff with a scalloped edge", tier: "tiered ruffle sleeves", widecuff: "long sleeves with wide cuffs", bell: "bell sleeves", bellscallop: "bell sleeves with scalloped edge", angel: "wide angel sleeves" },
+    skirt: { straight: "straight pencil skirt", aline: "A-line skirt", klosh: "full flared circle skirt", gather: "gathered full skirt", tiered: "skirt with three horizontal tiers (two seams), each tier fuller than the one above" },
     len: { knee: "knee length", mid: "below the knee, mid-calf length", ankle: "ankle length" },
     belt: { none: "no belt", band: "fitted waistband", tie: "tie belt with a bow", buckle: "belt with a buckle", wide: "wide belt" },
     fabric: { satin: "satin with a soft sheen", cotton: "cotton", crepe: "matte crepe", chiffon: "flowing chiffon", linen: "linen", velvet: "velvet", tulle: "tulle", jacquard: "jacquard with a woven floral pattern" },
@@ -137,15 +137,19 @@
   var COLOR_EN = { babypink: "pale baby pink", rosegold: "dusty rose pink", terracotta: "terracotta orange-brown", mint: "soft mint green", lavender: "light lavender purple", beige: "cream beige", taupe: "taupe grey-brown", grey: "medium charcoal grey", wine: "deep burgundy wine red", red: "bright red", purple: "rich purple", navy: "dark navy blue", royal: "bright cobalt royal blue", teal: "dark teal green-blue", emerald: "deep emerald green", olive: "olive green", black: "black" };
   var FAB_LOOK = { satin: "shiny satin", cotton: "plain cotton", crepe: "matte crepe", chiffon: "light flowing chiffon", linen: "linen", velvet: "soft velvet", tulle: "tulle", jacquard: "jacquard with a small woven flower pattern" };
 
-  // The sketch is sent as the reference picture ("image 0"); the text names the colour, fabric and details
+  // The sketch carries the shape; the words carry the construction details, the fabric and the colour
   function aiPrompt() {
     var c = find(COLORS, S.color), ex = [];
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
     var col = c.hex ? COLOR_EN[c.id] : "soft cream";
-    return "Image 0 is a flat fashion sketch of a dress. Redraw it as a realistic full-length studio fashion photograph of a woman standing, front view, wearing exactly this dress. " +
-      "Keep the same neckline, sleeves, skirt shape, length and waist as the sketch. " +
-      "The dress is " + col + " " + FAB_LOOK[S.fabric] + ", with " + EN.neck[S.neck] + ", " + EN.sleeve[S.sleeve] + ", " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + ", " + EN.belt[S.belt] +
-      (ex.length ? ", " + ex.join(", ") : "") + ". Plain light background, soft studio light.";
+    return "Image 0 is the primary garment design reference. Transform this exact fashion sketch into a realistic full-length studio fashion photograph. " +
+      "The garment's construction must follow Image 0. Keep exactly as drawn: " +
+      "the " + EN.neck[S.neck] + "; the " + EN.sleeve[S.sleeve] + "; the waist: " + EN.belt[S.belt] + "; the " + EN.skirt[S.skirt] + ", " + EN.len[S.len] +
+      (ex.length ? "; also " + ex.join(", ") : "") + ". " +
+      "Fabric and colour: " + col + " " + FAB_LOOK[S.fabric] + ", matching the colour of the sketch. " +
+      "Reproduce the garment as drawn and add no extra seams, gathers or trims. " +
+      "Adult fashion model standing naturally, front-facing, soft professional studio lighting, plain light neutral background, realistic fabric texture and draping. " +
+      "Prioritize construction accuracy over creative interpretation.";
   }
 
   // Turns the on-screen sketch into a PNG (the AI uses it as a reference for the cut)
