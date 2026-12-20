@@ -123,7 +123,7 @@
 
   /* ---------- realistic preview (AI) ---------- */
   var EN = {
-    neck: { round: "round neckline", square: "square neckline", v: "V-neck", high: "high neckline", band: "mandarin band collar with front placket", wrap: "wrap-over neckline crossing at the front", lapel: "shawl collar" },
+    neck: { round: "round neckline", square: "square neckline", v: "V-neckline with a narrow flat band along the edge (no collar, no lapels, no crossover)", high: "high neckline", band: "mandarin band collar with front placket", wrap: "wrap-over neckline crossing at the front", lapel: "shawl collar" },
     sleeve: { none: "sleeveless", short: "short sleeves", three: "three-quarter sleeves", long: "fitted long sleeves", balloon: "long balloon sleeves, full at the upper arm and gathered into a fitted cuff", balloonruf: "long balloon sleeves ending in a wide ruffled cuff with a scalloped edge", tier: "tiered ruffle sleeves", widecuff: "long sleeves with wide cuffs", bell: "bell sleeves", bellscallop: "bell sleeves with scalloped edge", angel: "wide angel sleeves" },
     skirt: { straight: "straight pencil skirt", aline: "A-line skirt", klosh: "full flared circle skirt", gather: "gathered full skirt", tiered: "skirt with three horizontal tiers (two seams), each tier fuller than the one above" },
     len: { knee: "knee length", mid: "below the knee, mid-calf length", ankle: "ankle length" },
@@ -134,21 +134,25 @@
   var EXTRA_EN = { puff: "puffed shoulders", sruffle: "ruffle at the shoulder", pleats: "pleats on the bodice", buttons: "front buttons", trim: "beaded trim details", coat: "open duster coat layer over the dress" };
 
   // Colour words the image model understands (it does not understand hex codes or our internal ids)
-  var COLOR_EN = { babypink: "pale baby pink", rosegold: "dusty rose pink", terracotta: "terracotta orange-brown", mint: "soft mint green", lavender: "light lavender purple", beige: "cream beige", taupe: "taupe grey-brown", grey: "medium charcoal grey", wine: "deep burgundy wine red", red: "bright red", purple: "rich purple", navy: "dark navy blue", royal: "bright cobalt royal blue", teal: "dark teal green-blue", emerald: "deep emerald green", olive: "olive green", black: "black" };
-  var FAB_LOOK = { satin: "shiny satin", cotton: "plain cotton", crepe: "matte crepe", chiffon: "light flowing chiffon", linen: "linen", velvet: "soft velvet", tulle: "tulle", jacquard: "jacquard with a small woven flower pattern" };
+  var COLOR_EN = { babypink: "soft baby pink", rosegold: "dusty rose pink, a muted pinkish beige", terracotta: "terracotta, a warm brick orange-red", mint: "soft pastel mint green", lavender: "pale lavender lilac", beige: "light cream beige", taupe: "warm taupe, a greyish light brown", grey: "medium grey", wine: "wine burgundy, a dark red with a purple tint", red: "strong crimson red", purple: "medium amethyst purple", navy: "navy blue, a saturated medium-dark blue", royal: "vivid royal cobalt blue", teal: "saturated teal, a clear blue-green", emerald: "dark emerald green", olive: "olive green, a yellowish dark green", black: "black" };
+  var FAB_LOOK = { satin: "smooth satin with a soft sheen", cotton: "plain cotton with a fine matte weave", crepe: "matte crepe with a fine grain", chiffon: "light semi-sheer flowing chiffon", linen: "linen with a visible slubby weave", velvet: "soft velvet with a plush pile", tulle: "fine net tulle", jacquard: "printed fabric with a flat pattern of small light four-petal flowers evenly repeated across the whole dress (a flat print, not embroidery, not lace, no raised texture)" };
 
-  // The sketch carries the shape; the words carry the construction details, the fabric and the colour
+  // The sketch carries the shape; the words carry construction details, fabric and an exact colour
   function aiPrompt() {
     var c = find(COLORS, S.color), ex = [];
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
-    var col = c.hex ? COLOR_EN[c.id] : "soft cream";
-    return "Image 0 is the primary garment design reference. Transform this exact fashion sketch into a realistic full-length studio fashion photograph. " +
-      "The garment's construction must follow Image 0. Keep exactly as drawn: " +
-      "the " + EN.neck[S.neck] + "; the " + EN.sleeve[S.sleeve] + "; the waist: " + EN.belt[S.belt] + "; the " + EN.skirt[S.skirt] + ", " + EN.len[S.len] +
-      (ex.length ? "; also " + ex.join(", ") : "") + ". " +
-      "Fabric and colour: " + col + " " + FAB_LOOK[S.fabric] + ", matching the colour of the sketch. " +
-      "Reproduce the garment as drawn and add no extra seams, gathers or trims. " +
-      "Adult fashion model standing naturally, front-facing, soft professional studio lighting, plain light neutral background, realistic fabric texture and draping. " +
+    var name = c.hex ? COLOR_EN[c.id] : "soft cream", hex = c.hex ? " (hex " + c.hex.toUpperCase() + ")" : "";
+    var neckRule = S.neck === "v" ? "Do not turn the V-neckline into a wrap or crossover neckline. " : (S.neck === "wrap" ? "The wrap-over neckline crosses at the front exactly as drawn. " : "");
+    return "Image 0 is the primary garment design reference. Treat it as a technical garment specification, not as artistic inspiration. " +
+      "Transform it into a realistic full-length studio fashion photograph. " +
+      "Preserve the garment's construction exactly as drawn in Image 0: the " + EN.neck[S.neck] + "; the " + EN.sleeve[S.sleeve] +
+      "; the waist: " + EN.belt[S.belt] + "; the " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + (ex.length ? "; also " + ex.join(", ") : "") + ". " +
+      neckRule +
+      "Keep belts, bows and waist details in their original positions. Maintain the original sleeve openings, hem shapes and skirt volume. " +
+      "Colour: the whole garment is exactly " + name + hex + ", the same colour as the sketch with the same lightness and saturation. " +
+      "Fabric: " + FAB_LOOK[S.fabric] + ". Preserve printed patterns as prints. " +
+      "Only add realistic fabric folds, soft professional studio lighting and natural draping. " +
+      "Adult fashion model standing naturally, front-facing, plain light neutral background. " +
       "Prioritize construction accuracy over creative interpretation.";
   }
 
