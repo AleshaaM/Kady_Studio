@@ -11,5 +11,5 @@ window.KADI_CONFIG = {
   
   // Tries each customer may use per day (protects the free quota)
   aiDailyLimit: 5
-  aiDebug: true,
+  aiDebug: true
 };
