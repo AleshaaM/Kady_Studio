@@ -137,27 +137,15 @@
   var COLOR_EN = { babypink: "pale baby pink", rosegold: "dusty rose pink", terracotta: "terracotta orange-brown", mint: "soft mint green", lavender: "light lavender purple", beige: "cream beige", taupe: "taupe grey-brown", grey: "medium charcoal grey", wine: "deep burgundy wine red", red: "bright red", purple: "rich purple", navy: "dark navy blue", royal: "bright cobalt royal blue", teal: "dark teal green-blue", emerald: "deep emerald green", olive: "olive green", black: "black" };
   var FAB_LOOK = { satin: "shiny satin", cotton: "plain cotton", crepe: "matte crepe", chiffon: "light flowing chiffon", linen: "linen", velvet: "soft velvet", tulle: "tulle", jacquard: "jacquard with a small woven flower pattern" };
 
-  // Sketch mode: the picture itself carries the cut, so the text stays short (the model reads only the first ~77 words)
-  function aiPromptShort() {
-    var c = find(COLORS, S.color);
-    var col = c.hex ? COLOR_EN[c.id] : "cream";
-    return "full body fashion photo of a woman wearing a " + col + " " + FAB_LOOK[S.fabric] + " dress, " + EN.sleeve[S.sleeve] + ", " + EN.neck[S.neck] + ", " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + ", studio lighting, photorealistic, high quality";
-  }
-
+  // The sketch is sent as the reference picture ("image 0"); the text names the colour, fabric and details
   function aiPrompt() {
-    if (CFG.aiSketch !== false) return aiPromptShort();
     var c = find(COLORS, S.color), ex = [];
     extraItems.forEach(function (x) { if (S[x.id]) ex.push(EXTRA_EN[x.id]); });
-    var col = c.hex ? COLOR_EN[c.id] : "soft neutral cream";
-    var parts = [
-      EN.neck[S.neck],
-      EN.sleeve[S.sleeve],
-      EN.skirt[S.skirt] + ", " + EN.len[S.len],
-      EN.belt[S.belt]
-    ].concat(ex);
-    return "Full-length fashion photograph of a woman standing, front view, wearing a modest " + col + " " + FAB_LOOK[S.fabric] + " dress. " +
-      "The whole dress is " + col + ". The dress has " + parts.join(", ") + ". " +
-      "Plain light studio background, soft light, sharp focus, clothing catalogue style.";
+    var col = c.hex ? COLOR_EN[c.id] : "soft cream";
+    return "Image 0 is a flat fashion sketch of a dress. Redraw it as a realistic full-length studio fashion photograph of a woman standing, front view, wearing exactly this dress. " +
+      "Keep the same neckline, sleeves, skirt shape, length and waist as the sketch. " +
+      "The dress is " + col + " " + FAB_LOOK[S.fabric] + ", with " + EN.neck[S.neck] + ", " + EN.sleeve[S.sleeve] + ", " + EN.skirt[S.skirt] + ", " + EN.len[S.len] + ", " + EN.belt[S.belt] +
+      (ex.length ? ", " + ex.join(", ") : "") + ". Plain light background, soft studio light.";
   }
 
   // Turns the on-screen sketch into a PNG (the AI uses it as a reference for the cut)
@@ -172,13 +160,13 @@
         copy[i].setAttribute("style", st);
       });
       svg.insertAdjacentHTML("afterbegin", window.KadiDress.defs());
-      svg.setAttribute("width", 384); svg.setAttribute("height", 640);
+      svg.setAttribute("width", 304); svg.setAttribute("height", 496);
       var bg = '<rect x="0" y="30" width="400" height="660" fill="#fff"/>';
       svg.querySelector("defs").insertAdjacentHTML("afterend", bg);
       var img = new Image();
       img.onload = function () {
-        var cv = document.createElement("canvas"); cv.width = 384; cv.height = 640;
-        cv.getContext("2d").drawImage(img, 0, 0, 384, 640);
+        var cv = document.createElement("canvas"); cv.width = 304; cv.height = 496;
+        cv.getContext("2d").drawImage(img, 0, 0, 304, 496);
         resolve(cv.toDataURL("image/png"));
       };
       img.onerror = reject;
@@ -212,14 +200,9 @@
         // demo mode: no AI service connected yet, show the sketch itself so the flow can be tried
         return new Promise(function (r) { setTimeout(function () { r({ image: png, demo: true }); }, 900); });
       }
-      var payload = { prompt: aiPrompt() };
-      if (cfg.aiSketch !== false) { payload.sketch = png; payload.strength = cfg.aiStrength || 0.75; }   // the free Cloudflare model cannot use a reference picture
-      return fetch(cfg.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      return fetch(cfg.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: aiPrompt(), sketch: png }) })
         .then(function (r) {
-          if (!r.ok) throw new Error("http " + r.status);
-          if ((r.headers.get("Content-Type") || "").indexOf("image/") === 0) {   // the service sent the picture itself
-            return r.blob().then(function (b) { return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res({ image: fr.result }); }; fr.readAsDataURL(b); }); });
-          }
+          if (!r.ok) return r.text().then(function (tx) { throw new Error("http " + r.status + " " + tx.slice(0, 160)); });
           return r.json();
         });
     }).then(function (res) {
@@ -227,8 +210,10 @@
       if (!res.demo) tr.use();
       showReal(res.image, !!res.demo);
       realStatus.textContent = res.demo ? t("real.demo.note", "هذا عرض تجريبي لطريقة العمل. سيظهر هنا رسم واقعي عند ربط خدمة الذكاء الصناعي.") : t("real.done", "هذه صورة تقريبية. إن أعجبتك احفظيها وأرفقيها مع رسالة واتساب.");
-    }).catch(function () {
-      realStatus.textContent = t("real.err", "تعذّر الرسم الآن. يمكنك إرسال التصميم كما هو وستفهمه الخياطة.");
+    }).catch(function (err) {
+      if (window.console) console.error("KADI image service:", err);
+      realStatus.textContent = t("real.err", "تعذّر الرسم الآن. يمكنك إرسال التصميم كما هو وستفهمه الخياطة.") +
+        (cfg.aiDebug ? "  [" + String(err && err.message || err).slice(0, 200) + "]" : "");
     }).then(function () { realBtn.disabled = false; });
   });
 
