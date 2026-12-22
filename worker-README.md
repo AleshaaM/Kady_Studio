@@ -1,16 +1,16 @@
 # خدمة الصورة الواقعية (اختيارية)
 
-الموقع يعمل بدونها (وضع تجريبي). وهذه الخطوات للنسخة **المجانية بالكامل** عبر Cloudflare، بلا مفتاح ولا بطاقة بنكية.
+الموقع يعمل بدونها (وضع تجريبي). هذه الخطوات للخدمة المجانية عبر Cloudflare، بلا مفتاح ولا بطاقة بنكية.
+النموذج: FLUX.2 klein 4B. يستلم رسم الفستان مرجعًا مع الوصف ويرسم صورة واقعية.
 
-1. أنشئ حسابًا مجانيًا في cloudflare.com.
-2. Workers & Pages ← Create ← Create Worker. سمّه `kadi-images` واضغط Deploy، ثم Edit code.
-3. احذف الكود والصق محتوى `worker-cloudflare.js`، ثم Deploy.
-4. من صفحة الـ Worker: Settings ← Bindings ← Add ← **Workers AI**، واكتب اسم المتغيّر `AI` ثم Save.
-5. Settings ← Variables and Secrets ← Add: الاسم `ALLOWED_ORIGIN` والقيمة عنوان موقعك مثل `https://username.github.io` (بدون اسم المستودع وبدون شرطة في آخره).
-6. انسخ عنوان الـ Worker (ينتهي بـ workers.dev) وضعه في `config.js` عند `aiEndpoint`، واترك `aiSketch: false`.
-7. ارفع `config.js` إلى GitHub وجرّب الزر في الاستوديو.
+1. حساب مجاني في cloudflare.com ← Workers & Pages ← Create Worker ← Edit code.
+2. الصق محتوى `image-worker.js` ثم Deploy.
+3. Settings ← Bindings ← Add ← Workers AI، اسم المتغيّر `AI`.
+4. Settings ← Variables and Secrets: `ALLOWED_ORIGIN` = عنوان موقعك مثل `https://username.github.io` (بدون اسم المستودع وبدون / في الآخر).
+5. ضع عنوان الـ Worker (workers.dev) في `config.js` عند `aiEndpoint` بما فيه `https://`.
+6. عند نجاح التجربة اجعل `aiDebug: false`.
 
 ملاحظات:
-- الخطة المجانية تتوقف عند انتهاء الحصة اليومية ولا تخصم شيئًا.
-- هذا النموذج يرسم من الوصف فقط، فالصورة تقريبية. للنموذج الأقوى (Gemini) استخدم `worker.js` وضع `aiSketch: true`.
-- إن لم تعجبك النتيجة، اترك `aiEndpoint` فارغًا وسيعود الزر للوضع التجريبي.
+- الخطة المجانية تتوقف عند انتهاء الحصة اليومية ولا تخصم شيئًا ما دمت لم ترقّ الحساب.
+- الصورة تقريبية دائمًا. الرسم والمواصفات المكتوبة هما المرجع للخياطة.
+- لإلغاء الميزة: اترك `aiEndpoint` فارغًا فيعود الزر للوضع التجريبي.

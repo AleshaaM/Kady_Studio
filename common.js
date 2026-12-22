@@ -39,14 +39,19 @@
   document.querySelectorAll(".fade-in-section").forEach(reveal);
 
   /* model cards (home and gallery) */
+  function modelNo(p) { var n = window.KADI_MODELS.indexOf(p) + 1; return n < 10 ? "0" + n : "" + n; }
   function modelCard(p) {
     var cat = find(D.CATS, p.cat), card = document.createElement("article");
     card.className = "gallery-card fade-in-section";
     card.dataset.cat = p.cat;
-    card.innerHTML =
-      '<div class="gallery-img-box"><span class="gallery-tag kw">' + cat.kw + '</span>' + draw(p.st, FULL, 2) + '</div>' +
+    var box = p.img
+      ? '<button type="button" class="gallery-img-box photo" style="--bg:url(' + p.img + '.webp)"><span class="gallery-tag kw">' + cat.kw + '</span>' +
+        '<img src="' + p.img + '.webp" alt="" loading="lazy" decoding="async"><span class="gallery-zoom"></span></button>'
+      : '<div class="gallery-img-box"><span class="gallery-tag kw">' + cat.kw + '</span>' + draw(p.st, FULL, 2) + '</div>';
+    card.innerHTML = box +
       '<div class="gallery-info"><h3 class="gallery-title"></h3><span class="gallery-category"></span></div>' +
       '<a class="btn btn-secondary btn-small gallery-try" href="studio.html#model=' + p.id + '"></a>';
+    if (p.img) card.querySelector(".gallery-img-box").addEventListener("click", function (e) { openModel(p, e.currentTarget); });
     p.el = card;
     reveal(card);
     return card;
@@ -54,10 +59,56 @@
   function modelText(list) {
     list.forEach(function (p) {
       if (!p.el) return;
-      p.el.querySelector(".gallery-title").textContent = t("preset." + p.id, p.ar);
+      var name = t("preset." + p.id, p.ar);
+      p.el.querySelector(".gallery-title").textContent = name;
       p.el.querySelector(".gallery-category").textContent = label("fabric", find(D.FABRICS, p.st.fabric)) + " · " + label("color", find(D.COLORS, p.st.color));
-      p.el.querySelector(".gallery-try").textContent = t("gallery.try", "جرّبي هذا الموديل");
+      p.el.querySelector(".gallery-try").textContent = t("gallery.try", "صمّمي شبهه في الاستوديو");
+      var z = p.el.querySelector(".gallery-zoom"), im = p.el.querySelector(".gallery-img-box img");
+      if (z) z.textContent = t("gallery.details", "التفاصيل");
+      if (im) im.alt = name;
     });
+  }
+
+  /* enlarged view of a photo model: the full design board, an order button and a link to the studio */
+  var lb = null, lbOpener = null;
+  function closeModel() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  }
+  function openModel(p, opener) {
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.className = "lb"; lb.hidden = true;
+      lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      lb.innerHTML =
+        '<div class="lb-panel"><button type="button" class="lb-close" aria-label="إغلاق">&times;</button>' +
+        '<div class="lb-img"><img alt=""></div>' +
+        '<div class="lb-side"><span class="lb-num kw"></span><h3 class="lb-title"></h3><p class="lb-note"></p>' +
+        '<a class="btn btn-primary lb-order" target="_blank" rel="noopener"></a>' +
+        '<a class="btn btn-secondary lb-try"></a></div></div>';
+      document.body.appendChild(lb);
+      lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) closeModel(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModel(); });
+    }
+    var name = t("preset." + p.id, p.ar), no = modelNo(p);
+    lbOpener = opener || null;
+    lb.querySelector(".lb-img img").src = p.img + "-board.webp";
+    lb.querySelector(".lb-img img").alt = name;
+    lb.querySelector(".lb-num").textContent = "No. " + no;
+    lb.querySelector(".lb-title").textContent = name;
+    lb.querySelector(".lb-note").textContent = t("gallery.note", "الصورة تقريبية لفكرة التصميم. القماش واللون والمقاسات نتفق عليها عند الطلب.");
+    var o = lb.querySelector(".lb-order");
+    o.textContent = t("gallery.order", "اطلبي هذا الموديل");
+    o.href = waUrl(t("gallery.order.a", "مرحبًا، أعجبني الموديل رقم ") + no + " «" + name + "» " +
+      t("gallery.order.b", "من معرض كادي، وأرغب بتفصيل مثله. هل يمكن أن نتفق على القماش والمقاسات؟"));
+    var tr = lb.querySelector(".lb-try");
+    tr.textContent = t("gallery.try", "صمّمي شبهه في الاستوديو");
+    tr.href = "studio.html#model=" + p.id;
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    lb.querySelector(".lb-close").focus();
   }
 
   window.Kadi = { t: t, find: find, $: $, label: label, draw: draw, FULL: FULL, waUrl: waUrl, modelCard: modelCard, modelText: modelText, reveal: reveal };

@@ -236,7 +236,8 @@
   function stop(o, c, a) { return '<stop offset="' + o + '" stop-color="' + c + '" stop-opacity="' + a + '"/>'; }
   var FAB = {
     satin: ["kd-satin"], velvet: ["kd-velvet", "kd-pile"], jacquard: ["kd-jacquard"], linen: ["kd-linen"],
-    crepe: ["kd-crepe"], cotton: ["kd-cotton"], chiffon: ["kd-chiffon"], tulle: ["kd-tulle"]
+    crepe: ["kd-crepe"], cotton: ["kd-cotton"], chiffon: ["kd-chiffon"], tulle: ["kd-tulle"],
+    organza: ["kd-organza", "kd-chiffon"], sequin: ["kd-sequin"]
   };
 
   function defs() {
@@ -266,6 +267,10 @@
       '<pattern id="kd-chiffon" width="30" height="40" patternUnits="userSpaceOnUse"><rect width="30" height="40" fill="url(#kd-chg)"/></pattern>' +
       // tulle: fine mesh
       '<pattern id="kd-tulle" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3L3 0L6 3L3 6Z" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".55"/><circle cx="3" cy="3" r=".5" fill="#fff" fill-opacity=".6"/></pattern>' +
+      // organza: crisp sheer sheen with fine crossing highlights (drawn together with the chiffon drape)
+      '<pattern id="kd-organza" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff" fill-opacity=".1"/><path d="M0 14L14 0" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/><path d="M-7 14L7 0M7 14L21 0" stroke="#000" stroke-opacity=".07" stroke-width=".5"/></pattern>' +
+      // sequin: rows of small shiny discs
+      '<pattern id="kd-sequin" width="7" height="6" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.6" r="1.6" fill="#fff" fill-opacity=".45" stroke="#000" stroke-opacity=".3" stroke-width=".45"/><circle cx="5.3" cy="4.6" r="1.6" fill="#fff" fill-opacity=".28" stroke="#000" stroke-opacity=".3" stroke-width=".45"/></pattern>' +
       "</defs>";
   }
 

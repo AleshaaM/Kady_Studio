@@ -25,26 +25,35 @@ var WAIST = [
 var FABRICS = [
   { id: "satin", ar: "ساتان" }, { id: "cotton", ar: "قطن" }, { id: "crepe", ar: "كريب" },
   { id: "chiffon", ar: "شيفون" }, { id: "linen", ar: "كتان" }, { id: "velvet", ar: "مخمل" },
-  { id: "tulle", ar: "تول" }, { id: "jacquard", ar: "جاكار" }
+  { id: "tulle", ar: "تول" }, { id: "jacquard", ar: "جاكار" },
+  { id: "organza", ar: "أورجانزا" }, { id: "sequin", ar: "ترتر" }
 ];
 var COLORS = [
   { id: "none", ar: "رسم فقط", hex: null },
   { id: "babypink", ar: "وردي فاتح", hex: "#F6D5E0" },
   { id: "rosegold", ar: "روز جولد", hex: "#D9A7A0" },
   { id: "terracotta", ar: "طوبي", hex: "#C4695A" },
-  { id: "mint", ar: "نعناعي", hex: "#B8D4C6" },
-  { id: "lavender", ar: "لافندر", hex: "#D8CFE8" },
+  { id: "bronze", ar: "برونزي ذهبي", hex: "#A26D2B" },
+  { id: "champagne", ar: "شامبين", hex: "#E7D5BF" },
   { id: "beige", ar: "بيج", hex: "#EADFD5" },
   { id: "taupe", ar: "رمادي ترابي", hex: "#A8907E" },
-  { id: "grey", ar: "رمادي", hex: "#6B6B6F" },
+  { id: "mint", ar: "نعناعي", hex: "#B8D4C6" },
+  { id: "sage", ar: "أخضر مريمي", hex: "#9DAA95" },
+  { id: "lavender", ar: "لافندر", hex: "#D8CFE8" },
+  { id: "mauve", ar: "موف ترابي", hex: "#926F88" },
+  { id: "berry", ar: "توتي", hex: "#8F2753" },
   { id: "wine", ar: "عنابي", hex: "#7D1F3A" },
   { id: "red", ar: "أحمر", hex: "#A8222E" },
+  { id: "plum", ar: "باذنجاني", hex: "#592845" },
   { id: "purple", ar: "بنفسجي", hex: "#7A4F9A" },
   { id: "navy", ar: "كحلي", hex: "#2A4A8A" },
+  { id: "midnight", ar: "كحلي غامق", hex: "#1C2848" },
   { id: "royal", ar: "أزرق ملكي", hex: "#1F3FA8" },
   { id: "teal", ar: "فيروزي غامق", hex: "#17696B" },
+  { id: "slate", ar: "بترولي رمادي", hex: "#436067" },
   { id: "emerald", ar: "زمردي", hex: "#1F4D2E" },
   { id: "olive", ar: "زيتي", hex: "#5F6B3A" },
+  { id: "grey", ar: "رمادي", hex: "#6B6B6F" },
   { id: "black", ar: "أسود", hex: "#2B2827" }
 ];
 

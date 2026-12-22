@@ -45,3 +45,8 @@ Every page needs the same script order: config, layout, i18n, dress, data, commo
 - Colours match the KADI app: plum `--plum` (#8A6B95), lavender header band, soft beige and peach lines. They are the first lines of `CSS/styles.css`.
 - Hydrangeas are drawn by `js/flowers.js`. Add one anywhere with `<div class="hy" data-hy="lav|pink|mix" data-seed="3"></div>` and size or place it with CSS (see `.hy-*` at the end of `styles.css`). Change `data-seed` for a different arrangement.
 - WhatsApp number: `js/config.js` (international format, no plus).
+
+## إضافة موديل إلى المعرض
+1. ارفعي صورتين بصيغة webp: `g19.webp` (صورة البطاقة) و`g19-board.webp` (اللوحة الكاملة).
+2. افتحي `models.js` وانسخي سطر موديل، ثم غيّري الرقم والاسم والتصنيف و`img: "g19"`.
+3. القطع داخل `st` هي أقرب تصميم في الاستوديو (لزر «صمّمي شبهه»).

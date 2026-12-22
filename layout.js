@@ -16,7 +16,7 @@
     }).join("");
   }
   var header =
-    '<div class="hy hy-corner-tl" data-hy="lav" data-seed="7"></div><div class="hy hy-corner-br" data-hy="pink" data-seed="11"></div>' +
+    '<div class="hy-frame" aria-hidden="true"><div class="hy hy-corner-tl" data-hy="lav" data-seed="7"></div><div class="hy hy-corner-br" data-hy="pink" data-seed="11"></div></div>' +
     '<header class="header"><div class="container header-container">' +
     '<a href="index.html" class="logo" aria-label="KADI">' + LOGO + "</a>" +
     '<nav aria-label="Main"><ul class="nav-menu">' + links("nav-link") + "</ul></nav>" +
