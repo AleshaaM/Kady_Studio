@@ -7,7 +7,7 @@
   var NAV = [
     ["home", "index.html", "nav.home", "الرئيسية"],
     ["studio", "studio.html", "nav.studio", "الاستوديو"],
-    ["gallery", "gallery.html", "nav.gallery", "معرض الأفكار"],
+    ["gallery", "gallery.html", "nav.gallery", "أعمالنا"],
     ["about", "about.html", "nav.about", "من نحن"]
   ];
   function links(cls) {
@@ -29,10 +29,10 @@
     '<div><h4 class="footer-title" data-i18n="footer.nav">التنقل</h4><ul class="footer-links">' +
     '<li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li><li><a href="index.html#how-it-works" data-i18n="nav.how">كيف نعمل</a></li><li><a href="about.html" data-i18n="nav.about">من نحن</a></li></ul></div>' +
     '<div><h4 class="footer-title" data-i18n="footer.atelier">الأتيليه</h4><ul class="footer-links">' +
-    '<li><a href="studio.html" data-i18n="nav.studio">الاستوديو</a></li><li><a href="gallery.html" data-i18n="nav.gallery">معرض الأفكار</a></li></ul></div>' +
+    '<li><a href="studio.html" data-i18n="nav.studio">الاستوديو</a></li><li><a href="gallery.html" data-i18n="nav.gallery">أعمالنا</a></li></ul></div>' +
     '<div><h4 class="footer-title" data-i18n="footer.contact">تواصلي معنا</h4><p class="footer-contact-text" data-i18n="footer.contact.text">نردّ على رسائل واتساب ونتفق معك على القياسات والموعد.</p>' +
     '<a class="btn btn-primary btn-small" data-wa href="https://wa.me/" target="_blank" rel="noopener" data-i18n="footer.wa">واتساب</a></div>' +
-    '</div><div class="footer-bottom"><span data-i18n="footer.rights">© 2026 كادي · KADI. جميع الحقوق محفوظة.</span><span class="kw">Designer Atelier</span></div></div></footer>';
+    '</div><div class="footer-bottom"><span data-i18n="footer.rights">© 2026 كادي · KADI. جميع الحقوق محفوظة.</span><span class="footer-end"><a class="admin-link" href="admin.html" data-i18n="footer.admin">إدارة المعرض</a><span class="kw">Designer Atelier</span></span></div></div></footer>';
   document.getElementById("kadiHeader").outerHTML = header;
   document.getElementById("kadiFooter").outerHTML = footer;
 })();

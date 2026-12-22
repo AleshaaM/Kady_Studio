@@ -47,6 +47,7 @@ Every page needs the same script order: config, layout, i18n, dress, data, commo
 - WhatsApp number: `js/config.js` (international format, no plus).
 
 ## إضافة موديل إلى المعرض
+الأسهل: من صفحة `admin.html` (انظري worker-README.md). ما يلي للموديلات الأساسية داخل الكود:
 1. ارفعي صورتين بصيغة webp: `g19.webp` (صورة البطاقة) و`g19-board.webp` (اللوحة الكاملة).
 2. افتحي `models.js` وانسخي سطر موديل، ثم غيّري الرقم والاسم والتصنيف و`img: "g19"`.
 3. القطع داخل `st` هي أقرب تصميم في الاستوديو (لزر «صمّمي شبهه»).

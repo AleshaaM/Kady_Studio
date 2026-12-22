@@ -62,7 +62,8 @@ var COLORS = [
     { id: "buttons", ar: "أزرار أمامية" }, { id: "trim", ar: "خرز وتطريز" }, { id: "coat", ar: "معطف مفتوح فوق الفستان" }
   ];
   var CATS = [
-    { id: "daily", ar: "يومي", kw: "Daily" }, { id: "evening", ar: "سهرة", kw: "Evening" }, { id: "layered", ar: "طبقات", kw: "Layered" }
+    { id: "summer", ar: "صيفي", kw: "Summer" }, { id: "winter", ar: "شتوي", kw: "Winter" },
+    { id: "party", ar: "فساتين حفلات", kw: "Party" }, { id: "kids", ar: "أطفال", kw: "Kids" }, { id: "abaya", ar: "عباءات", kw: "Abaya" }
   ];
   return { NECK: NECK, SLEEVE: SLEEVE, SKIRT: SKIRT, LENGTHS: LENGTHS, WAIST: WAIST, FABRICS: FABRICS, COLORS: COLORS, EXTRAS: EXTRAS, CATS: CATS };
 })();

@@ -20,8 +20,20 @@
     $("heroSwatches").appendChild(b);
   });
 
-  var featured = window.KADI_MODELS.slice(0, 6);
-  featured.forEach(function (p) { $("featuredGrid").appendChild(K.modelCard(p)); });
+  var G = window.KadiGallery, featured = [];
+  function buildFeatured(list) {
+    featured = list.slice(0, 6);
+    $("featuredGrid").innerHTML = "";
+    featured.forEach(function (p) { $("featuredGrid").appendChild(K.modelCard(p)); });
+    K.modelText(featured);
+  }
+  buildFeatured(G.merge(G.cached()));
+  if (G.enabled) {
+    G.fetchRemote().then(function (j) {
+      var list = G.merge(j);
+      if (G.signature(list.slice(0, 6)) !== G.signature(featured)) buildFeatured(list);
+    }).catch(function () {});
+  }
 
   function renderAll() { renderHero(); K.modelText(featured); }
   document.addEventListener("kadi:lang", renderAll);

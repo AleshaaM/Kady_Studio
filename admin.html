@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>إدارة المعرض | كادي KADI</title>
+    <meta name="theme-color" content="#FEFCFA">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body data-page="admin">
+    <div id="kadiHeader"></div>
+
+    <main>
+        <section class="page-band">
+            <div class="hy hy-band-a" data-hy="lav" data-seed="41"></div>
+            <div class="hy hy-band-b" data-hy="pink" data-seed="43"></div>
+            <div class="container">
+                <span class="section-subtitle kw">Gallery Admin</span>
+                <h1 class="section-title">إدارة المعرض</h1>
+                <p class="section-lead">أضيفي موديلات جديدة، وغيّري تصنيفها، وأخفي ما لا تريدين عرضه.</p>
+            </div>
+        </section>
+
+        <section class="section adm-section">
+            <div class="container adm-wrap">
+
+                <p class="adm-box adm-msg bad" id="noService" hidden>خدمة المعرض غير مفعّلة بعد. اتبعي الخطوات في ملف worker-README.md، ثم أعيدي فتح الصفحة.</p>
+
+                <form class="adm-box" id="loginBox" autocomplete="on">
+                    <h2 class="adm-h">الدخول</h2>
+                    <label for="admPw">كلمة المرور
+                        <input id="admPw" type="password" autocomplete="current-password" required>
+                    </label>
+                    <button class="btn btn-primary" type="submit">دخول</button>
+                    <p class="adm-msg" id="loginMsg" role="status" aria-live="polite"></p>
+                </form>
+
+                <div id="adminPanel" hidden>
+                    <form class="adm-box" id="addBox">
+                        <h2 class="adm-h">إضافة موديل جديد</h2>
+                        <input id="admFile" type="file" accept="image/*" hidden>
+                        <button class="adm-drop" id="admPick" type="button">
+                            <img id="admPreview" alt="" hidden>
+                            <span id="admPickText">اختاري صورة الموديل</span>
+                        </button>
+                        <label for="admName">اسم الموديل
+                            <input id="admName" type="text" maxlength="80" placeholder="مثال: فستان الدانتيل الأبيض">
+                        </label>
+                        <div>
+                            <span class="adm-label">التصنيف (واحد أو أكثر)</span>
+                            <div class="option-pills" id="admCats"></div>
+                        </div>
+                        <button class="btn btn-primary" id="admPublish" type="submit">نشر في المعرض</button>
+                        <p class="adm-msg" id="addMsg" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="adm-box">
+                        <h2 class="adm-h">الموديلات الحالية <span class="adm-count" id="admCount"></span></h2>
+                        <p class="adm-hint">أي تغيير يُحفظ مباشرة. «إخفاء» يخفي الموديل عن الزبونات دون حذفه.</p>
+                        <p class="adm-msg" id="listMsg" role="status" aria-live="polite"></p>
+                        <div class="adm-list" id="admList"></div>
+                    </div>
+
+                    <div class="adm-foot">
+                        <a class="btn btn-secondary btn-small" href="gallery.html">عرض المعرض</a>
+                        <button class="btn btn-secondary btn-small" id="admLogout" type="button">تسجيل الخروج</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="kadiFooter"></div>
+
+    <script src="config.js"></script>
+    <script src="layout.js"></script>
+    <script src="flowers.js"></script>
+    <script src="i18n.js"></script>
+    <script src="dress.js"></script>
+    <script src="options.js"></script>
+    <script src="models.js"></script>
+    <script src="gallery-store.js"></script>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

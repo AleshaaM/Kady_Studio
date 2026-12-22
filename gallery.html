@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرض الأفكار | كادي KADI</title>
-    <meta name="description" content="موديلات فساتين جاهزة للإلهام. اختاري واحدًا وعدّلي عليه في الاستوديو.">
+    <title>أعمالنا | كادي KADI</title>
+    <meta name="description" content="موديلات فساتين من عمل الخياطة. اختاري واحدًا واطلبيه أو صمّمي شبهه في الاستوديو.">
     <meta name="theme-color" content="#FEFCFA">
     <script>document.documentElement.classList.add('js');</script>
 
@@ -24,9 +24,9 @@
             <div class="hy hy-band-a" data-hy="lav" data-seed="31"></div>
             <div class="hy hy-band-b" data-hy="pink" data-seed="33"></div>
             <div class="container">
-                <span class="section-subtitle kw">Inspiration</span>
-                <h1 class="section-title" data-i18n="gallery.title">معرض الأفكار</h1>
-                <p class="section-lead" data-i18n="gallery.lead">موديلات جاهزة للإلهام. اختاري أي واحد وعدّلي عليه كما تشائين.</p>
+                <span class="section-subtitle kw">Our Work</span>
+                <h1 class="section-title" data-i18n="gallery.title">أعمالنا</h1>
+                <p class="section-lead" data-i18n="gallery.lead">قطع من عمل الخياطة. اختاري موديلًا واطلبيه كما هو، أو صمّمي شبهه في الاستوديو.</p>
             </div>
         </section>
 
@@ -35,6 +35,7 @@
                 <div class="gallery-bar">
                     <div class="option-pills" id="galleryFilters" role="group" aria-label="التصنيف"></div>
                     <span class="gallery-count" id="galleryCount" aria-live="polite"></span>
+                    <a class="btn btn-primary btn-small" id="adminShortcut" href="admin.html" hidden>+ إضافة موديل</a>
                 </div>
                 <div class="gallery-grid" id="galleryGrid"></div>
             </div>
@@ -60,6 +61,7 @@
     <script src="dress.js"></script>
     <script src="options.js"></script>
     <script src="models.js"></script>
+    <script src="gallery-store.js"></script>
     <script src="common.js"></script>
     <script src="gallery.js"></script>
 </body>
