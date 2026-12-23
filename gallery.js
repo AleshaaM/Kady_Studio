@@ -48,6 +48,4 @@
       if (G.signature(list) !== G.signature(models)) build(list);
     }).catch(function () { /* offline or not set up: keep what is shown */ });
   }
-  // the seamstress sees a shortcut once she has logged in on this phone
-  try { if (localStorage.getItem("kadi.admin") === "1") $("adminShortcut").hidden = false; } catch (e) {}
 })();

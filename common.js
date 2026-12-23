@@ -35,7 +35,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
     }, { threshold: 0.08 });
   }
-  function reveal(el) { if (io) io.observe(el); else el.classList.add("visible"); }
+  function reveal(el) { if (io) io.observe(el); else el.classList.add("visible"); setTimeout(function () { el.classList.add("visible"); }, 3000); } // safety net: nothing stays faded on a slow phone
   document.querySelectorAll(".fade-in-section").forEach(reveal);
 
   /* model cards (home and gallery) */

@@ -2,7 +2,7 @@
    Each page sets <body data-page="home|studio|gallery|about"> to mark the current link. */
 (function () {
   var page = document.body.getAttribute("data-page");
-  var LOGO = '<span class="logo-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 20M8.1 16.1 20 4"/></svg></span>' +
+  var LOGO = '<span class="logo-icon"><img src="logo.webp" alt="" width="54" height="39"></span>' +
     '<span class="logo-text"><span class="brand-name">KADI</span><span class="brand-sub">كادي · Designer Atelier</span></span>';
   var NAV = [
     ["home", "index.html", "nav.home", "الرئيسية"],
