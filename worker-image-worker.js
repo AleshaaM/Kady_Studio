@@ -1,6 +1,7 @@
-/* KADI service on Cloudflare Workers (free, no card). It does two jobs:
-   1) POST /            : realistic dress picture (FLUX.2 klein 4B, Workers AI)
-   2) /gallery/...      : the gallery the seamstress manages (photos, names, categories, hide/show), stored in KV
+/* KADI service on Cloudflare Workers (free, no card). It does three jobs:
+   1) POST /            : realistic dress picture from the studio sketch (FLUX.2 klein 4B, Workers AI)
+   2) POST /edit        : edit a gallery model's photo (changes + a short note from the customer)
+   3) /gallery/...      : the gallery the seamstress manages (photos, names, categories, hide/show), stored in KV
    Setup steps: worker-README.md.
    Binding: Workers AI           variable name  AI
    Binding: KV namespace         variable name  GALLERY
@@ -20,6 +21,7 @@ export default {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "");
     if (path === "/gallery" || path.startsWith("/gallery/")) return gallery(req, env, path, cors);
+    if (path === "/edit") return edit(req, env, cors);
     return picture(req, env, cors);
   }
 };
@@ -37,25 +39,73 @@ async function picture(req, env, cors) {
   if (!prompt || !sketch.startsWith("data:image/png;base64,") || sketch.length > 600000) return fail(400, "Bad request");
 
   try {
-    // The model takes a multipart form: the prompt, the reference picture (image 0) and the output size
-    const bytes = fromBase64(sketch.split(",")[1]);
-    const form = new FormData();
-    form.append("prompt", prompt);
-    form.append("input_image_0", new Blob([bytes], { type: "image/png" }), "sketch.png");
-    form.append("width", "512");
-    form.append("height", "832");
-    const formReq = new Request("http://form.local", { method: "POST", body: form });
-
-    const out = await env.AI.run(MODEL, {
-      multipart: { body: formReq.body, contentType: formReq.headers.get("content-type") }
-    });
-    if (!out || !out.image) return fail(502, "No image: " + JSON.stringify(out).slice(0, 200));
-
-    const mime = out.image.startsWith("/9j/") ? "image/jpeg" : "image/png";
-    return new Response(JSON.stringify({ image: "data:" + mime + ";base64," + out.image }),
-      { headers: { ...cors, "Content-Type": "application/json" } });
+    const out = await runModel(env, prompt, fromBase64(sketch.split(",")[1]), "image/png", 512, 832);
+    return imageReply(out, cors, fail);
   } catch (e) {
     // The reason goes back to the site owner (it holds no secrets)
+    return fail(503, "Unavailable: " + String((e && e.message) || e).slice(0, 300));
+  }
+}
+
+// The model takes a multipart form: the prompt, the reference picture (image 0) and the output size
+async function runModel(env, prompt, bytes, mime, width, height) {
+  const form = new FormData();
+  form.append("prompt", prompt);
+  form.append("input_image_0", new Blob([bytes], { type: mime }), "ref." + (mime === "image/jpeg" ? "jpg" : "png"));
+  form.append("width", String(width));
+  form.append("height", String(height));
+  const formReq = new Request("http://form.local", { method: "POST", body: form });
+  return env.AI.run(MODEL, { multipart: { body: formReq.body, contentType: formReq.headers.get("content-type") } });
+}
+function imageReply(out, cors, fail) {
+  if (!out || !out.image) return fail(502, "No image: " + JSON.stringify(out).slice(0, 200));
+  const mime = out.image.startsWith("/9j/") ? "image/jpeg" : "image/png";
+  return new Response(JSON.stringify({ image: "data:" + mime + ";base64," + out.image }),
+    { headers: { ...cors, "Content-Type": "application/json" } });
+}
+
+/* ---------------- edit a gallery model ----------------
+   The site sends: image (the model photo, JPEG data URL), small (same photo, longest side 512, used if the big one is refused),
+   w/h (output size), changes (short English phrases made from the buttons) and note (the customer's own words).
+   The wording around them is fixed here, so the customer's text can only describe changes to the dress. */
+async function edit(req, env, cors) {
+  const fail = (status, text) => new Response(text, { status, headers: cors });
+  if (req.method !== "POST") return fail(405, "Method not allowed");
+  if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN) return fail(403, "Forbidden");
+  let b;
+  try { b = await req.json(); } catch { return fail(400, "Bad request"); }
+
+  const okImg = s => /^data:image\/(jpeg|png);base64,/.test(s);
+  const image = String(b.image || ""), small = String(b.small || "");
+  if (!okImg(image) || image.length > 900000 || (small && (!okImg(small) || small.length > 400000))) return fail(400, "Bad request");
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f"<>{}\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+  const changes = (Array.isArray(b.changes) ? b.changes : []).slice(0, 8).map(c => clean(c, 160)).filter(Boolean);
+  const note = clean(b.note, 200);
+  if (!changes.length && !note) return fail(400, "Bad request");
+
+  let w = Math.round((+b.w || 448) / 16) * 16, h = Math.round((+b.h || 960) / 16) * 16;
+  w = Math.min(1024, Math.max(256, w)); h = Math.min(1024, Math.max(256, h));
+  if (w * h > 560000) { const k = Math.sqrt(560000 / (w * h)); w = Math.floor(w * k / 16) * 16; h = Math.floor(h * k / 16) * 16; }
+
+  const prompt =
+    "Image 0 is a photograph of one real dress. It may show the same dress in several views, for example from the front and from the back. " +
+    "Edit only the dress, in every view where it appears, and keep everything else identical: the same people and poses, the same blurred faces left exactly as they are, the same hijabs, the same background, flowers, floor, lighting, camera framing and the same captions. " +
+    (changes.length ? "Apply these changes to the dress: " + changes.map(c => "- " + c).join(" ") + " " : "") +
+    (note ? "The customer also wrote this request (it may be in Arabic); follow it only where it describes a change to the dress: \"" + note + "\". " : "") +
+    "Do not change anything that is not mentioned: keep the embroidery, belt, buttons and other details as they are unless a change above says otherwise. " +
+    "The result must be a realistic wearable garment with natural fabric folds, the same photographic style as Image 0.";
+
+  const bytesOf = s => fromBase64(s.split(",")[1]);
+  const mimeOf = s => s.slice(5, s.indexOf(";"));
+  try {
+    let out;
+    try { out = await runModel(env, prompt, bytesOf(image), mimeOf(image), w, h); }
+    catch (e) {
+      if (!small) throw e;
+      out = await runModel(env, prompt, bytesOf(small), mimeOf(small), w, h); // the big reference may be over the model's size limit
+    }
+    return imageReply(out, cors, fail);
+  } catch (e) {
     return fail(503, "Unavailable: " + String((e && e.message) || e).slice(0, 300));
   }
 }

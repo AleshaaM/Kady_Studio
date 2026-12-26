@@ -32,6 +32,16 @@
 
         <section class="studio-section studio-page">
             <div class="container">
+                <div class="mode-tabs" role="tablist" aria-label="طريقة التصميم">
+                    <button type="button" role="tab" id="tabBuild" class="mode-tab" aria-selected="true" aria-controls="buildPane">
+                        <span class="mt-name">ركّبي فستانك</span><small class="mt-sub">اختاري القطع بنفسك</small>
+                    </button>
+                    <button type="button" role="tab" id="tabEdit" class="mode-tab" aria-selected="false" aria-controls="editPane">
+                        <span class="mt-name">عدّلي موديلًا</span><small class="mt-sub">ابدئي من أحد أعمالنا</small>
+                    </button>
+                </div>
+
+                <div id="buildPane" role="tabpanel" aria-labelledby="tabBuild">
                 <div class="studio-wrapper fade-in-section">
                     <div class="studio-preview-col">
                         <div class="studio-preview-box">
@@ -95,6 +105,64 @@
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <div id="editPane" class="edit-pane" role="tabpanel" aria-labelledby="tabEdit" hidden>
+                    <div class="studio-wrapper edit-wrapper">
+                        <div class="edit-main">
+                            <span class="control-group-title">١ · اختاري موديلًا <span class="kw-inline">Model</span> <span class="cur" id="edCur"></span></span>
+                            <div class="edit-pick" id="edPick" role="listbox" aria-label="موديلات أعمالنا"></div>
+                            <div class="edit-stage" id="edStage">
+                                <figure class="edit-fig">
+                                    <div class="edit-photo"><img id="edSrc" alt="الموديل الأصلي" decoding="async"></div>
+                                    <figcaption>الأصلي</figcaption>
+                                </figure>
+                                <figure class="edit-fig" id="edOutFig" hidden>
+                                    <div class="edit-photo"><img id="edOut" alt="الموديل بعد التعديل" decoding="async"><span class="real-tag" id="edTag"></span></div>
+                                    <figcaption>بعد التعديل</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="studio-controls edit-controls">
+                            <div>
+                                <span class="control-group-title">٢ · ماذا تريدين أن تغيّري؟ <span class="kw-inline">Changes</span></span>
+                                <div class="edit-cats" id="edCats" role="tablist" aria-label="نوع التعديل"></div>
+                                <div class="edit-panel" id="edPanel"></div>
+                                <p class="edit-sum" id="edSum" aria-live="polite"></p>
+                            </div>
+
+                            <label class="edit-note" for="edNote">
+                                <span class="control-group-title">٣ · أو اكتبي طلبك بكلماتك <span class="kw-inline">Note</span> <span class="cur" id="edCount">0/200</span></span>
+                                <textarea id="edNote" rows="3" maxlength="200" placeholder="مثال: أريد الأكمام أضيق قليلًا، وبدون أزرار في الأمام"></textarea>
+                            </label>
+
+                            <div class="edit-go">
+                                <button class="btn btn-primary" id="edGo" type="button">أرِني التعديل</button>
+                                <a class="btn btn-secondary" id="edSave" download="kadi-edit.jpg" href="#" hidden>حفظ الصورة</a>
+                            </div>
+                            <p class="real-status" id="edStatus" role="status" aria-live="polite"></p>
+                            <p class="send-hint" id="edHint">الصورة الناتجة فكرة تقريبية، والتفصيل النهائي نتفق عليه مع الخياطة. يمكنك المحاولة أكثر من مرة.</p>
+
+                            <div class="send-box" id="edSend">
+                                <span class="control-group-title">أرسلي إلى الخياطة <span class="kw-inline">Send</span></span>
+                                <div class="send-fields">
+                                    <label for="edName"><span>اسمك (اختياري)</span>
+                                        <input id="edName" type="text" autocomplete="name">
+                                    </label>
+                                </div>
+                                <label for="edMsg"><span>الرسالة التي ستصل إلى الخياطة</span>
+                                    <textarea id="edMsg" readonly rows="7"></textarea>
+                                </label>
+                                <div class="send-actions">
+                                    <a class="btn btn-primary" id="edWa" href="https://wa.me/" target="_blank" rel="noopener">إرسال على واتساب</a>
+                                    <button class="btn btn-secondary" id="edCopy" type="button">نسخ الرسالة</button>
+                                </div>
+                                <p class="send-hint">سيفتح واتساب والرسالة جاهزة. إن أعجبتك الصورة الناتجة فاحفظيها وأرفقيها بالرسالة قبل الإرسال.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -113,7 +181,9 @@
     <script src="dress.js"></script>
     <script src="options.js"></script>
     <script src="models.js"></script>
+    <script src="gallery-store.js"></script>
     <script src="common.js"></script>
     <script src="studio.js"></script>
+    <script src="edit.js"></script>
 </body>
 </html>

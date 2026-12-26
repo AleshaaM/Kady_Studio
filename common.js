@@ -51,7 +51,7 @@
       : '<div class="gallery-img-box"><span class="gallery-tag kw">' + cat.kw + '</span>' + draw(p.st, FULL, 2) + '</div>';
     card.innerHTML = box +
       '<div class="gallery-info"><h3 class="gallery-title"></h3><span class="gallery-category"></span></div>' +
-      '<a class="btn btn-secondary btn-small gallery-try" href="' + (p.st ? "studio.html#model=" + p.id : "studio.html") + '"></a>';
+      '<a class="btn btn-secondary btn-small gallery-try" href="studio.html#edit=' + p.id + '"></a>';
     if (thumb) {
       var bx = card.querySelector(".gallery-img-box");
       bx.style.setProperty("--bg", "url(" + thumb + ")");
@@ -70,7 +70,7 @@
       p.el.querySelector(".gallery-category").textContent = p.st
         ? label("fabric", find(D.FABRICS, p.st.fabric)) + " · " + label("color", find(D.COLORS, p.st.color))
         : (p.cats || []).map(function (id) { var c = find(D.CATS, id); return c ? t("cat." + id, c.ar) : ""; }).join(" · ");
-      p.el.querySelector(".gallery-try").textContent = p.st ? t("gallery.try", "صمّمي شبهه في الاستوديو") : t("gallery.try2", "ابدئي تصميمك في الاستوديو");
+      p.el.querySelector(".gallery-try").textContent = t("gallery.edit", "عدّلي هذا الموديل");
       var z = p.el.querySelector(".gallery-zoom"), im = p.el.querySelector(".gallery-img-box img");
       if (z) z.textContent = t("gallery.details", "التفاصيل");
       if (im) im.alt = name;
@@ -95,7 +95,7 @@
         '<div class="lb-img"><img alt=""></div>' +
         '<div class="lb-side"><span class="lb-num kw"></span><h3 class="lb-title"></h3><p class="lb-note"></p>' +
         '<a class="btn btn-primary lb-order" target="_blank" rel="noopener"></a>' +
-        '<a class="btn btn-secondary lb-try"></a></div></div>';
+        '<a class="btn btn-secondary lb-edit"></a><a class="lb-try"></a></div></div>';
       document.body.appendChild(lb);
       lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) closeModel(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModel(); });
@@ -111,6 +111,9 @@
     o.textContent = t("gallery.order", "اطلبي هذا الموديل");
     o.href = waUrl(t("gallery.order.a", "مرحبًا، أعجبني الموديل رقم ") + no + " «" + name + "» " +
       t("gallery.order.b", "من معرض كادي، وأرغب بتفصيل مثله. هل يمكن أن نتفق على القماش والمقاسات؟"));
+    var ed = lb.querySelector(".lb-edit");
+    ed.textContent = t("gallery.edit", "عدّلي هذا الموديل");
+    ed.href = "studio.html#edit=" + p.id;
     var tr = lb.querySelector(".lb-try");
     tr.textContent = p.st ? t("gallery.try", "صمّمي شبهه في الاستوديو") : t("gallery.try2", "ابدئي تصميمك في الاستوديو");
     tr.href = p.st ? "studio.html#model=" + p.id : "studio.html";

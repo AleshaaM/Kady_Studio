@@ -245,6 +245,10 @@
     else fallback();
   });
 
+  // used by the "edit a model" mode (edit.js)
+  K.triesLeft = triesLeft;
+  K.ai = { EN: EN, COLOR_EN: COLOR_EN, FAB_LOOK: FAB_LOOK };
+
   /* ---------- open a gallery model: studio.html#model=id ---------- */
   function loadFromHash() {
     var m = /(?:^|[#&])model=([\w-]+)/.exec(location.hash);
